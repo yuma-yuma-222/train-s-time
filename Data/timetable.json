@@ -1,0 +1,17 @@
+{
+  "route": "最寄駅-目的地",
+  "trains": [
+    {
+      "departure": "07:14",
+      "arrival": "08:27"
+    },
+    {
+      "departure": "14:39",
+      "arrival": "15:02"
+    },
+    {
+      "departure": "18:01",
+      "arrival": "19:05"
+    }
+  ]
+}

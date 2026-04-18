@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <title>電車検索</title>
+</head>
+
+<body>
+  <h2>電車検索</h2>
+  <h3>次の予定の時間や到着したい時刻を入力すると、最寄駅から行きたい駅へのおすすめの電車を教えてくれます。</h3>
+  <input type="time" id="timeInput">
+  <button onclick="search()">検索</button>
+  <p id="result"></p>
+
+  <script>
+    async function search() {
+      // timeinputから時間を取得。documentはHTMLドキュメント全体を指すオブジェクトで、getElementByIdは指定したIDを持つ要素を取得するためのメソッドです。ここでは、ユーザーが入力した時間を取得しています。
+      const time = document.getElementById('timeInput').value;
+      // fetch関数を使用して、サーバーにリクエストを送信しています。ここでは、`/moyori_time`エンドポイントに対して、クエリパラメータとしてユーザーが入力した時間を渡しています。
+      const res = await fetch(`/moyori_time?time=${time}`);
+      // サーバーからのレスポンスをJSON形式で解析し、結果をHTMLの要素に表示しています。ここでは、サーバーから返されたデータの`result`プロパティを取得し、それをHTMLの要素に表示しています。
+      const data = await res.json();
+      // resultというIDを持つHTML要素のテキストコンテンツを、サーバーから返された結果に更新しています。これにより、ユーザーは検索結果を見ることができます。
+      document.getElementById('result').textContent = data.result;
+    }
+  </script>
+</body>
+
+</html>
